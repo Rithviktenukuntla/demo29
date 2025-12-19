@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Orugallu — Events Near You</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Favicon (optional) -->
+  <link rel="icon" href="data:image/svg+xml,
+    %3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E
+    %3Ccircle cx='32' cy='32' r='30' fill='%230066ff'/%3E
+    %3Ccircle cx='32' cy='32' r='18' fill='%23ffffff'/%3E
+    %3C/svg%3E" />
+</head>
+<body>
+  <!-- Sticky Navbar -->
+  <header class="navbar">
+    <div class="nav-left">
+      <!-- Sample circular/abstract logo as inline SVG -->
+      <a href="#" class="brand">
+        <span class="logo" aria-label="Orugallu logo">
+          <svg viewBox="0 0 64 64" aria-hidden="true">
+            <defs>
+              <linearGradient id="grad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#6a5acd"/>
+                <stop offset="100%" stop-color="#00c2ff"/>
+              </linearGradient>
+            </defs>
+            <circle cx="32" cy="32" r="30" fill="url(#grad)"/>
+            <circle cx="32" cy="32" r="14" fill="#fff" opacity="0.9"/>
+          </svg>
+        </span>
+        <span class="site-name">Orugallu</span>
+      </a>
+
+      <!-- Search bar -->
+      <form class="search" id="searchForm" role="search">
+        <input type="search" id="searchInput" placeholder="Search events, cities..." aria-label="Search events" />
+        <button type="submit" class="btn btn-primary">Search</button>
+      </form>
+    </div>
+
+    <div class="nav-right">
+      <!-- Location search bar -->
+      <form class="location-search" id="locationSearchForm" role="search">
+        <input type="search" id="locationInput" placeholder="Enter location..." aria-label="Search location" />
+        <button type="submit" class="btn btn-outline">🔍</button>
+      </form>
+      <button class="btn btn-outline" id="loginBtn">Login</button>
+      <button class="btn btn-primary" id="signupBtn">Sign up</button>
+      <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+    
+
+    <!-- Mobile collapse -->
+    <div class="mobile-panel" id="mobilePanel">
+      <div class="mobile-group">
+        <label for="mobileSearch">Search</label>
+        <input type="search" id="mobileSearch" placeholder="Search events, cities..." />
+      </div>
+      <div class="mobile-group">
+        <label for="mobileLocation">Location</label>
+        <input type="search" id="mobileLocation" placeholder="Enter location..." />
+      </div>
+      <div class="mobile-actions">
+        <button class="btn btn-outline" id="mobileLogin">Login</button>
+        <button class="btn btn-primary" id="mobileSignup">Sign up</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main content -->
+  <main class="container">
+    <div class="main-layout">
+      <aside class="filters-sidebar">
+        <!-- Events Filters -->
+        <div id="events-filters" class="filters active">
+          <h2>Filters</h2>
+          <div class="filter-group">
+            <h3>Date</h3>
+            <select id="event-date">
+              <option value="">All dates</option>
+              <option value="today">Today</option>
+              <option value="week">This week</option>
+              <option value="month">This month</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <h3>Language</h3>
+            <label><input type="checkbox" value="english"> English</label>
+            <label><input type="checkbox" value="hindi"> Hindi</label>
+            <label><input type="checkbox" value="telugu"> Telugu</label>
+            <label><input type="checkbox" value="tamil"> Tamil</label>
+            <label><input type="checkbox" value="kannada"> Kannada</label>
+          </div>
+          <div class="filter-group">
+            <h3>Categories</h3>
+            <label><input type="checkbox" value="workshop"> Workshop</label>
+            <label><input type="checkbox" value="music"> Music shows</label>
+            <label><input type="checkbox" value="comedy"> Comedy shows</label>
+            <label><input type="checkbox" value="exhibitions"> Exhibitions</label>
+          </div>
+          <div class="filter-group">
+            <h3>More filters</h3>
+            <label><input type="checkbox" value="outdoor"> Outdoor events</label>
+            <label><input type="checkbox" value="kids-allowed"> Kids allowed</label>
+            <label><input type="checkbox" value="fund-raising"> Fund raising</label>
+            <label><input type="checkbox" value="kids-activities"> Kids activities</label>
+          </div>
+          <div class="filter-group">
+            <h3>Price</h3>
+            <select id="event-price">
+              <option value="">Any price</option>
+              <option value="free">Free</option>
+              <option value="0-500">₹0 - ₹500</option>
+              <option value="500-1000">₹500 - ₹1000</option>
+              <option value="1000+">₹1000+</option>
+            </select>
+          </div>
+          <div class="filter-actions">
+            <button class="btn btn-primary" id="apply-events-filters">Apply Filters</button>
+            <button class="btn btn-outline" id="clear-events-filters">Clear</button>
+          </div>
+        </div>
+
+        <!-- Restaurants Filters -->
+        <div id="restaurants-filters" class="filters">
+          <h2>Filters</h2>
+          <div class="filter-group">
+            <h3>Distance</h3>
+            <select id="restaurant-distance">
+              <option value="">Any distance</option>
+              <option value="1">Within 1 km</option>
+              <option value="5">Within 5 km</option>
+              <option value="10">Within 10 km</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <h3>Ratings</h3>
+            <select id="restaurant-ratings">
+              <option value="">Any rating</option>
+              <option value="4">4+ stars</option>
+              <option value="3">3+ stars</option>
+              <option value="2">2+ stars</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <h3>Cuisine type</h3>
+            <label><input type="checkbox" value="north-indian"> North Indian</label>
+            <label><input type="checkbox" value="chinese"> Chinese</label>
+            <label><input type="checkbox" value="italian"> Italian</label>
+            <label><input type="checkbox" value="fast-food"> Fast food</label>
+            <label><input type="checkbox" value="biryani"> Biryani</label>
+          </div>
+          <div class="filter-group">
+            <h3>Price range</h3>
+            <select id="restaurant-price">
+              <option value="">Any price</option>
+              <option value="low">Low (₹0-300)</option>
+              <option value="medium">Medium (₹300-600)</option>
+              <option value="high">High (₹600+)</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <h3>Open now</h3>
+            <label><input type="checkbox" id="restaurant-open-now"> Open now</label>
+          </div>
+          <div class="filter-group">
+            <h3>Veg/Non-veg</h3>
+            <label><input type="radio" name="veg-nonveg" value=""> Both</label>
+            <label><input type="radio" name="veg-nonveg" value="veg"> Veg</label>
+            <label><input type="radio" name="veg-nonveg" value="non-veg"> Non-veg</label>
+          </div>
+          <div class="filter-group">
+            <h3>Offers</h3>
+            <label><input type="checkbox" id="restaurant-offers"> Has offers</label>
+          </div>
+          <div class="filter-actions">
+            <button class="btn btn-primary" id="apply-restaurants-filters">Apply Filters</button>
+            <button class="btn btn-outline" id="clear-restaurants-filters">Clear</button>
+          </div>
+        </div>
+
+        <!-- Grocery Filters -->
+        <div id="grocery-filters" class="filters">
+          <h2>Filters</h2>
+          <div class="filter-group">
+            <h3>Category</h3>
+            <label><input type="checkbox" value="fruits-vegetables"> Fruits & Vegetables</label>
+            <label><input type="checkbox" value="dairy-eggs"> Dairy & Eggs</label>
+            <label><input type="checkbox" value="snacks"> Snacks</label>
+            <label><input type="checkbox" value="beverages"> Beverages</label>
+            <label><input type="checkbox" value="personal-care"> Personal Care</label>
+            <label><input type="checkbox" value="household"> Household</label>
+          </div>
+          <div class="filter-actions">
+            <button class="btn btn-primary" id="apply-grocery-filters">Apply Filters</button>
+            <button class="btn btn-outline" id="clear-grocery-filters">Clear</button>
+          </div>
+        </div>
+      </aside>
+
+      <div class="content-area">
+        <!-- Section selector -->
+        <section class="section-selector" aria-label="Select section">
+          <div class="section-buttons">
+            <button class="btn btn-primary section-btn active" data-section="events">Events</button>
+            <button class="btn btn-outline section-btn" data-section="restaurants">Restaurants</button>
+            <button class="btn btn-outline section-btn" data-section="grocery">Grocery</button>
+            <button class="btn btn-outline" id="toggleFilters" aria-label="Toggle filters">Filters</button>
+          </div>
+        </section>
+
+        <!-- Events section -->
+        <section class="events" aria-label="Event list">
+      <div class="events-header">
+        <h2 id="sectionTitle">Featured events</h2>
+        <div class="sort">
+          <label for="sortSelect">Sort</label>
+          <select id="sortSelect">
+            <option value="dateAsc">Date (Soonest)</option>
+            <option value="dateDesc">Date (Latest)</option>
+            <option value="priceAsc">Price (Low to High)</option>
+            <option value="priceDesc">Price (High to Low)</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="eventsGrid" class="grid">
+        <!-- Cards populated by JS -->
+      </div>
+
+      <!-- Empty state -->
+      <div id="emptyState" class="empty" hidden>
+        <div class="empty-inner">
+          <h3>No events match your filters</h3>
+          <p>Try adjusting the filters or search query.</p>
+          <button class="btn btn-outline" id="clearAll">Clear all</button>
+        </div>
+      </div>
+    </section>
+      </div> <!-- content-area -->
+    </div> <!-- main-layout -->
+  </main>
+
+  <!-- Login Modal -->
+  <div class="modal" id="loginModal" role="dialog" aria-labelledby="loginTitle" aria-hidden="true">
+    <div class="modal-backdrop" id="loginBackdrop"></div>
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="loginTitle">Login to Orugallu</h2>
+        <button class="modal-close" id="loginClose" aria-label="Close login modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="loginForm">
+          <div class="form-group">
+            <label for="loginEmail">Email or Phone</label>
+            <input type="text" id="loginEmail" name="email" required placeholder="Enter your email or phone number" />
+          </div>
+          <div class="form-group">
+            <label for="loginPassword">Password</label>
+            <input type="password" id="loginPassword" name="password" required placeholder="Enter your password" />
+          </div>
+          <div class="form-actions">
+            <button type="button" class="btn btn-outline" id="loginCancel">Cancel</button>
+            <button type="submit" class="btn btn-primary">Login</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Signup Modal -->
+  <div class="modal" id="signupModal" role="dialog" aria-labelledby="signupTitle" aria-hidden="true">
+    <div class="modal-backdrop" id="signupBackdrop"></div>
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="signupTitle">Sign up for Orugallu</h2>
+        <button class="modal-close" id="signupClose" aria-label="Close signup modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="signupForm">
+          <div class="form-group">
+            <label for="signupName">Full Name</label>
+            <input type="text" id="signupName" name="name" required placeholder="Enter your full name" />
+          </div>
+          <div class="form-group">
+            <label for="signupEmail">Email or Phone</label>
+            <input type="text" id="signupEmail" name="email" required placeholder="Enter your email or phone number" />
+          </div>
+          <div class="form-group">
+            <label for="signupPassword">Password</label>
+            <input type="password" id="signupPassword" name="password" required placeholder="Create a password" />
+            <div class="password-rules" id="passwordRules">
+              <p>Password must contain:</p>
+              <ul>
+                <li id="rule-uppercase">At least one capital letter</li>
+                <li id="rule-lowercase">At least one character (lowercase)</li>
+                <li id="rule-number">At least one number</li>
+              </ul>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="signupConfirmPassword">Confirm Password</label>
+            <input type="password" id="signupConfirmPassword" name="confirmPassword" required placeholder="Confirm your password" />
+            <div class="error-message" id="passwordMatchError" style="display: none;">Passwords do not match</div>
+          </div>
+          <div class="form-actions">
+            <button type="button" class="btn btn-outline" id="signupCancel">Cancel</button>
+            <button type="submit" class="btn btn-primary" id="signupSubmit" disabled>Sign up</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <p>&copy; <span id="year"></span> Orugallu. Discover, connect, and celebrate.</p>
+      <nav class="footer-links">
+        <a href="#" aria-label="About">About</a>
+        <a href="#" aria-label="Contact">Contact</a>
+        <a href="#" aria-label="Terms">Terms</a>
+        <a href="#" aria-label="Privacy">Privacy</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
